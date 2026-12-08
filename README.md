@@ -78,8 +78,8 @@ node test/ui.test.js          # 40 browser tests, incl. mobile layout
    git push -u origin main
    ```
 2. At vercel.com sign up with GitHub (free Hobby plan).
-3. In Vercel: Storage / Marketplace > **Neon (Postgres)** > create a free database and connect it to the project. This adds `DATABASE_URL`. (Or create one at neon.tech and paste the connection string.)
-4. **Add New > Project**, pick your repo. Under Environment Variables add `JWT_SECRET` (any long random string) and confirm `DATABASE_URL`.
+3. **Add New > Project**, then import your GitHub repo.
+4. In the project, add **Neon (Postgres)** from the Marketplace and create a database. Connect it to the project so Vercel sets `DATABASE_URL`, then add a long random `JWT_SECRET` under Environment Variables.
 5. Click **Deploy**. On the first request the app creates its tables and demo data automatically.
 6. Verify: open `https://<your-app>.vercel.app/api/health` (should show `"status":"ok"`), then log in and make a sale.
 
@@ -87,12 +87,11 @@ node test/ui.test.js          # 40 browser tests, incl. mobile layout
 
 ```
 poscloud/
-  api/index.js        Vercel serverless entry (wraps the Express app)
+  index.js            Vercel Express entry point
   lib/app.js          All REST routes, validation, auth, RBAC, reports
   lib/db.js           Database layer, schema, seed data, transactions
   server.js           Local / traditional server entry
   public/             Frontend (index.html, styles.css, app.js)
   test/               API and browser tests
   docs/               Presentation notes + screenshots
-  vercel.json         Routes /api/* to the serverless function
 ```

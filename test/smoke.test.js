@@ -1,7 +1,7 @@
 'use strict';
 process.env.NODE_ENV = 'test';
 const http = require('http');
-const app = require('../lib/app');
+const app = require('../index');
 const db = require('../lib/db');
 
 let base, passed = 0, failed = 0;
